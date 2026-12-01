@@ -529,28 +529,4 @@ end program fibonnaci
             \Glspl{d_type_flip_flop} are used for creating \gls{cache} and counters, since they can hold values.
             \Glspl{d_type_flip_flop} are faster than dynamic \acroRAM (\acroDRAM), but more expensive, so they are used for cache, but \acroDRAM is used for main \gls{memory}.
             
-        \subsection{\texorpdfstring{The Boolean Algebra as an Abstract Algebraic \\ Structure}{The Boolean Algebra as an Abstract Algebraic Structure}}
-            The \gls{boolean_algebra} is formed from the Boolean domain $\set{0,1}$, which we write as $\Bool$, as well as the operators AND ($x\cdot y$), OR ($x+y$), and NOT ($\overline{x}$), with valencies of 2, 2 and 1 respectively.
-            The \gls{boolean_algebra} is sometimes called $\boolalgebra$.
-
-            \begin{theorem}
-                Ignoring the NOT operator, the two-element algebra \\ $\langle\set{0,1},\cdot,+\rangle$ is a complemented distributive lattice.
-                We will call this algebra $\boolring$.
-            \end{theorem}
-            \begin{proof}
-                We can then use the ring axioms to show that $\boolring$ is a ring:
-                \begin{itemize}
-                    \item $+$ is associative - $(\forall\,x,y,z\in\Bool)(x+(y+z)=(x+y)+z)$
-                    \item $+$ is commutative - $(\forall\,x,y\in\Bool)(x+y=y+x)$
-                    \item $+$ has an identity in $\Bool$ - $(\exists\,I_+\in\Bool)(\forall\,x\in\Bool)(I_++x=x+I_+=x)$
-                    \item $+$ has an inverse in $\Bool$ - $(\forall\,x\in\Bool)(\exists\,-x\in\Bool)(x+-x=-x+x=I_+)$
-                    \item $\cdot$ is associative - $x\cdot(y\cdot z)=(x\cdot y)\cdot z$
-                    \item $\cdot$ has an identity in $\Bool$ - $(\exists\,I_\cdot\in\Bool)(\forall\,x\in\Bool)(I_\cdot\cdot x=x\cdot I_\cdot=x)$
-                    \item $\cdot$ is left-distributive with respect to $+$ - $(\forall\,x,y,z,\in\Bool) \\ (x\cdot(y+z)=(x\cdot y)+(x\cdot z))$
-                    \item $\cdot$ is right-distributive with respect to $+$ - $(\forall\,x,y,z,\in\Bool) \\ ((x+y)\cdot z=(x\cdot z)+(y\cdot z))$
-                \end{itemize}
-                By the definition of a ring, $\boolring$ is a ring iff it satisfies all of the above axioms.
-
-            \end{proof}
-
     \newpage

@@ -65,10 +65,112 @@
     \newpage
 
 \section{Work, Energy and Power} \label{work_energy_and_power}
-\newpage
+    \subsection{Energy}
+        The energy of an object is the sum of its kinetic energy (written $K.E.$ or $K$) and its potential energy (written $P.E.$, $U$ or $V$):
+        \begin{equation}
+            E=K+U
+        \end{equation}
+
+        \subsubsection{Kinetic Energy}
+        Kinetic energy is calculated as half of the mass of the object times the speed squared:
+        \begin{equation}
+            K=\half m\left|\textbf{v}\right|^2
+        \end{equation}
+        Because the velcoty ($\textbf{v}$) is used as speed ($\left|\textbf{v}\right|$), this means that energy is a scalar quantity.
+        The units of energy are therefore given as:
+        \begin{equation}
+            \begin{aligned}
+                \left[E\right]&=\left[\half\right]\left[m\right]\left[\left|\textbf{v}\right|\right]^2 \\
+                &=\left[m\right]\left[\textbf{v}\right]^2 \\
+                &=\text{kg}\,\text{m}^2\,\text{s}^{-2} \\
+                &= \text{J}\equiv\text{N}\,\text{m}
+            \end{aligned}
+        \end{equation}
+
+        \subsubsection{Potential Energy}
+            Potential energy is the sum of different types of potential energy: gravitational potential energy, elastic potential energy, etc.
+            \paragraph{Gravitational Potential Energy}
+                Gravitational potential energy is the potential for an object to move due to gravity.
+                This means that objects gain gravitational potential energy when they move upwards against gravity.
+                The formula for gravitational potential energy is:
+                \begin{equation}
+                    U_g=mgh
+                \end{equation}
+                Where $m$ is mass, $g$ is the gravitational field strength ($\approx9.8\,\text{m}\,\text{s}^{-2}$) and $h$ is the height of the object.
+                Because height must be measured from something, meaning that we must define a point to be 0\,m.
+                This means that potential energy can often be thought about as a change in potential energy:
+                \begin{equation}
+                    \Delta U_g=mg\Delta h
+                \end{equation}
+                This would mean that there is no arbitrary 0\,m point, but instead an absolutely defined change in potential energy.
+
+            \paragraph{Elastic Potential Energy}
+                Lorem ipsum
+            
+        \subsubsection{Conservation of Energy}
+                The first law of thermodynamics states that energy cannot be created nor destroyed, meaning that the energy is the same before and after any given event.
+                This can be written as:
+                \begin{equation}
+                    \Delta E=0
+                \end{equation}
+                Where $\Delta E$ is the change in energy, meaning that the total change in energy is 0, since the total energy does not change.
+
+                This means that, given an initial velocity $\textbf{u}$, final velocity $\textbf{v}$, initial height $h_1$ and final height $h_2$, we can then say that:
+                \begin{equation} \label{eq:expanded_conservation_of_energy}
+                    \half m\left|\textbf{u}\right|^2+mgh_1=\half m\left|\textbf{v}\right|^2+mgh_2
+                \end{equation}
+
+    \subsection{Work Done}
+        Work (written as $W$ or $\Delta E$) is the energy that enters or leave a system.
+        This means that equation \ref{eq:expanded_conservation_of_energy} to add the work being done to input energy into the system, and the work against resistive forces, causing energy to leave the system:
+        \begin{equation}
+            \half m\left|\textbf{u}\right|^2+mgh_1+W_\text{in}=\half m\left|\textbf{v}\right|^2+mgh_2+W_\text{out}
+        \end{equation}
+
+        Work is calculated as the force done in a direction multiplied by the distance the object was moved in that direction:
+        \begin{equation}
+            W=\left|\textbf{F}\right|\left|\textbf{s}\right|
+        \end{equation}
+
+        An example of calculating work done on an object is when moving an object of mass $m$ a distance $s$ up a slope slanted at an angle of $\theta$, the work required to overcome gravity is given by the equation:
+        \begin{equation}
+            W=mgs\sin\theta
+        \end{equation}
+        This would mean that the energy after moving the object would have increased by $mgs\sin\theta$.
+
+        Since work done is the change in energy, it must have the same units as energy, meaning that $\left[W\right]=\left[E\right]=\text{J}\equiv\text{N}\,\text{m}$.
+
+    \subsection{Power}
+        Power is the rate of energy exertion, meaning that:
+        \begin{equation}
+            P=\frac{\Delta E}{\Delta t}=\frac{W}{\Delta t}
+        \end{equation}
+        Where $\Delta E$ or $W$ is a change in energy/work done, and $\Delta t$ is the time span over which the change in energy occurs.
+        It can also be written as a differential equation for a continuous rate of change of energy:
+        \begin{align}
+            P=\frac{dE}{dt}=\dot{E} \\
+            E=\int P\,dt
+        \end{align}
+        
+        The units of power are therefore watts (W):
+        \begin{equation}
+            \begin{aligned}
+                \left[P\right]&=\frac{\left[E\right]}{\left[t\right]} \\
+                &=\frac{\text{J}}{\text{s}} \\
+                &=\text{J}\,\text{s}^{-1}\equiv\text{W}
+            \end{aligned}
+        \end{equation}
+
+    \newpage
+
 \section{Elastic Strings and Springs} \label{elastic_strings_and_springs}
-\newpage
+
+    \newpage
+
 \section{Elastic Collisions in One Dimension} \label{elastic_collisions_in_one_dimension}
-\newpage
+
+    \newpage
+
 \section{Elastic Collisions in Two Dimensions} \label{elastic_collisions_in_two_dimensions}
-\newpage
+
+    \newpage

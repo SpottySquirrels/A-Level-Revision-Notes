@@ -662,6 +662,251 @@
     \newpage
 
 \section{Matrices} \label{matricies}
+    A matrix is an array of numbers that represents a linear transformation.
+    An example of a matrix is:
+    \begin{equation} \label{eq:example_matrix}
+        M=\begin{pmatrix}
+            2 & 3 \\
+            1 & 5
+        \end{pmatrix}
+    \end{equation}
+
+    A matrix has a size $n\times m$, where $n$ is the number of rows and $m$ is the number of columns ($n,m\in\Z^+$).
+    A square matrix is a matrix where $n=m$, and a matrix is non-square otherwise.
+    The set of $n\times m$ matrices with elements in a set $S$ is written as $S^{n\times m}$
+
+    \subsection{Addition and Scalar Multiplication}
+        Matrices can be multiplied by scalars; for a matrix $M$, it can be multiplied by a scalar $\lambda$ by multiplying each component $M_{ij}$ by $\lambda$, e.g.:
+        \begin{equation}
+            \lambda\begin{pmatrix}
+                M_{11} & M_{12} & \cdots & M_{1n} \\
+                M_{21} & M_{22} & \cdots & M_{2n} \\
+                \vdots & \vdots & \ddots & \vdots \\
+                M_{m1} & M_{m2} & \cdots & M_{mn}
+            \end{pmatrix}=\begin{pmatrix}
+                \lambda M_{11} & \lambda M_{12} & \cdots & \lambda M_{1n} \\
+                \lambda M_{21} & \lambda M_{22} & \cdots & \lambda M_{2n} \\
+                \vdots & \vdots & \ddots & \vdots \\
+                \lambda M_{m1} & \lambda M_{m2} & \cdots & \lambda M_{mn}
+            \end{pmatrix}
+        \end{equation}
+
+        Matrices of the same size can be added, where each component is added to make the new matrix:
+        \begin{equation}
+            \begin{aligned}
+                M+N&=\begin{pmatrix}
+                    M_{11} & M_{12} & \cdots & M_{1n} \\
+                    M_{21} & M_{22} & \cdots & M_{2n} \\
+                    \vdots & \vdots & \ddots & \vdots \\
+                    M_{m1} & M_{m2} & \cdots & M_{mn}
+                \end{pmatrix}+\begin{pmatrix}
+                    N_{11} & N_{12} & \cdots & N_{1n} \\
+                    N_{21} & N_{22} & \cdots & N_{2n} \\
+                    \vdots & \vdots & \ddots & \vdots \\
+                    N_{m1} & N_{m2} & \cdots & N_{mn}
+                \end{pmatrix} \\
+                &=\begin{pmatrix}
+                    M_{11}+N_{11} & M_{12}+N_{12} & \cdots & M_{1n}+N_{1n} \\
+                    M_{21}+N_{21} & M_{22}+N_{22} & \cdots & M_{2n}+N_{2n} \\
+                    \vdots & \vdots & \ddots & \vdots \\
+                    M_{m1}+N_{m1} & M_{m2}+N_{m2} & \cdots & M_{mn}+N_{mn}
+                \end{pmatrix}
+            \end{aligned}
+        \end{equation}
+    
+    \subsection{Non-Scalar Multiplication}
+        A matrix can be multiplied by a vector to transform that vector.
+        Matrices are multiplied on the left of the object that is being transformed.
+
+        For this example, we will use matrix $M$ from equation \ref{eq:example_matrix} and multiply it by a vector $\textbf{v}$, where:
+        \begin{equation*}
+            \textbf{v}=\begin{pmatrix}
+                2 \\
+                3
+            \end{pmatrix}
+        \end{equation*}
+        To multiply a matrix by a vector, we take each row of the matrix (on the left) and imagine that the row is a vertical vector.
+        We then take the row (as a column vector) and take the dot product of it with the vector.
+        Using the top row will give the top component of the product, and the bottom row will give the bottom row of the product:
+        \begin{equation}
+            \begin{pmatrix}
+                2 & 3 \\
+                1 & 5
+            \end{pmatrix}\cdot\begin{pmatrix}
+                2 \\
+                3
+            \end{pmatrix}=\begin{pmatrix}
+                2\times2+3\times3 \\
+                1\times2+5\times3
+            \end{pmatrix}=\begin{pmatrix}
+                13 \\
+                17
+            \end{pmatrix}
+        \end{equation}
+
+        The general formula for multiplying $2\times2$ matrices can be given as:
+        \begin{equation} \label{eq:expanded_matrix_vector_multiplication_2d}
+            \begin{pmatrix}
+                M_{11} & M_{12} \\
+                M_{21} & M_{22}
+            \end{pmatrix}\cdot\begin{pmatrix}
+                v_1 \\
+                v_2
+            \end{pmatrix}=\begin{pmatrix}
+                M_{11}v_1+M_{12}v_2 \\
+                M_{21}v_2+M_{22}v_2
+            \end{pmatrix}
+        \end{equation}
+        Using the notation $v_i$ and $M_{ij}$ to denote vector and matrix components, respectively (specifically the components at row $i$ and column $j$), and also using $*$ as a wildcard, we can simplify the formula into:
+        \begin{equation} \label{eq:simplified_matrix_matrix_multiplication_2d}
+            (M\cdot \textbf{v})_{ij}=M_{1*}\cdot v_*
+        \end{equation}
+        To show how this relates to equation \ref{eq:expanded_matrix_vector_multiplication_2d}, we will look at $i,j=1,1$:
+
+        \begin{equation}
+            (M\cdot\textbf{v})_{11}=M_{1*}\cdot v_*
+        \end{equation}
+        $M_{1*}$ is the vector $\begin{pmatrix}
+            M_{11} & M_{12}
+        \end{pmatrix}$, since the $*$ acts as a wildcard.
+        This means that $M_{11}$ is:
+        \begin{equation}
+            \begin{pmatrix}
+                M_{11} & M_{12}
+            \end{pmatrix}\cdot\begin{pmatrix}
+                v_{11} \\
+                v_{21}
+            \end{pmatrix}=M_{11}\times v_1+M_{12}\times v_2
+        \end{equation}
+
+        A matrix can also be multiplied by another matrix.
+        This has the effect of applying the first matrix then the second matrix.
+
+        We will let the first transform be the matrix $M$ and the second one $N$.
+        This means that the transform $M$ then $N$ is the product $N\cdot M$.
+        Computing this is done in a similar way to multiplying a matrix by a vector; each row of the left matrix is multiplied by each column of the right matrix:
+        \begin{equation}
+            \begin{pmatrix}
+                N_{11} & N_{12} \\
+                N_{21} & N_{22}
+            \end{pmatrix}\cdot\begin{pmatrix}
+                M_{11} & M_{12} \\
+                M_{21} & M_{22}
+            \end{pmatrix}=\begin{pmatrix}
+                N_{11}M_{11}+N_{12}M_{21} & N_{11}M_{12}+N_{12}M_{22} \\
+                N_{21}M_{12}+N_{22}M_{22} & N_{21}M_{12}+N_{22}M_{22}
+            \end{pmatrix}
+        \end{equation}
+        However, similar to in equation \ref{eq:simplified_matrix_matrix_multiplication_2d}, we can also simplify the equation into:
+        \begin{equation}
+            (N\cdot M)_{ij}=N_{i*}\cdot M_{*j}
+        \end{equation}
+        This shows how each column of $N$ ($N_{i*}$) is multiplied by each column of $M$ ($M_{*j}$) using the dot product.
+
+        From each of these examples using $2\times2$ matrices and 2D vectors, we can see that the left side of the product must have the same number of rows as the right side has columns, otherwise they cannot be multiplied, and the product would be considered undefined.
+        This means that the only type of matrix that can be raised to a power is a square matrix.
+
+    \subsection{Types of Matrix}
+        \subsubsection{The Identity Matrix}
+            The identity matrix is the multiplicitive identity for matrices.
+            This means that, for any square matrix $A$ and the identity matrix $I$:
+            \begin{equation}
+                A\cdot I=I\cdot A=A
+            \end{equation}
+
+            The identity matrix is a square matrix, with 1 down the diagonal and 0 everywhere else, and is written $I$:
+            \begin{equation}
+                I=\begin{pmatrix}
+                    1 & 0 & \cdots & 0 \\
+                    0 & 1 & \cdots & 0 \\
+                    \vdots & \vdots & \ddots & \vdots \\
+                    0 & 0 & \cdots & 1
+                \end{pmatrix}
+            \end{equation}
+            The identity matrix is sometimes written with a subscript indicating its size, e.g. $I_2$ is the $2\times2$ identity matrix:
+            \begin{equation}
+                I_2=\begin{pmatrix}
+                    1 & 0 \\
+                    0 & 1
+                \end{pmatrix}
+            \end{equation}
+            The identity matrix is often written without a subscript, since its dimension is usually inferrable.
+
+            Since $I$ multiplied by any matrix including itself does not change the matrix:
+            \begin{equation}
+                I^n=I\,\forall\,n
+            \end{equation}
+
+            Using subscript notation, the identity matrix can be written using the Kronecker delta $\delta_{ij}$:
+            \begin{equation}
+                I_{ij}=\delta_{ij}=\begin{cases}
+                    i=j\; & 1 \\
+                    i\neq j\; & 0
+                \end{cases}
+            \end{equation}
+            It can also be written using the $\diag$ function, which adds components along the major diagonal of a matrix:
+            \begin{equation}
+                \diag(a_1,a_2,\cdots,a_n)=\begin{pmatrix}
+                    a_1 & 0 & \cdots & 0 \\
+                    0 & a_2 & \cdots & 0 \\
+                    \vdots & \vdots & \ddots & \vdots \\
+                    0 & 0 & \cdots & a_n
+                \end{pmatrix}
+            \end{equation}
+            Therefore:
+            \begin{equation}
+                I_n=\diag(\underbrace{1,1,\cdots1}_n)
+            \end{equation}
+
+            \subsubsection{Zero Matrix}
+                The zero matrix is a matrix where all of its components are 0 ($M_{ij}=0$).
+                It is usually written as 0, rather than as a full matrix.
+            
+            \subsubsection{Non-Square Matrices}
+                A non-square matrix is an $n\times m$ matrix where $n\neq m$.
+                A non-square matrix can transform a vector into a different dimension (this will be explained later); an $n\times m$ matrix will transform a vector in $m$ dimensions into a vector in $n$ dimensions.
+
+        \subsection{Properties of Matrices}
+            \begin{theorem}
+                Matrix multiplication is non-commutative, i.e.:
+                \begin{equation}
+                    (\exists\,A,B\in\R^{n\times n})\,A\cdot B\neq B\cdot A
+                \end{equation}
+            \end{theorem}
+            \begin{proof}
+                We will define two matrices:
+                \begin{align}
+                    A=\begin{pmatrix}
+                        1 & 2 \\
+                        3 & 4
+                    \end{pmatrix} \\
+                    B=\begin{pmatrix}
+                        4 & 3 \\
+                        2 & 1
+                    \end{pmatrix}
+                \end{align}
+                We will then show that $A\cdot B\neq B\cdot A$:
+                \begin{align*}
+                    A\cdot B&=\begin{pmatrix}
+                        4+4 & 3+5 \\
+                        12+8 & 9+4
+                    \end{pmatrix} \\
+                    &=\begin{pmatrix}
+                        8 & 8 \\
+                        20 & 13
+                    \end{pmatrix} \\
+                    B\cdot A&=\begin{pmatrix}
+                        4+9 & 8+12 \\
+                        2+3 & 4+4
+                    \end{pmatrix} \\
+                    &=\begin{pmatrix}
+                        13 & 20 \\
+                        5 & 8
+                    \end{pmatrix}
+                \end{align*}
+                From this, we can clearly see that the two matrices are not equal, thus $A\cdot B\neq B\cdot A$.
+                For certain matrices, matrix multiplication will be commutative, but this is generally an exception.
+            \end{proof}
 
     \newpage
 

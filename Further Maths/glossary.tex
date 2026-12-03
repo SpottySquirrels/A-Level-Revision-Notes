@@ -368,7 +368,7 @@
 \newglossaryentry{vertex_degree}{
     name={degree},
     description={(Graph theory) The the number of \glspl{edge} connecting to a given \gls{vertex}},
-    plural={directed graphs}
+    plural={vertex degrees}
 }
 \newglossaryentry{walk}{
     name={walk},
@@ -447,6 +447,12 @@
     It is written as $\bigO{f(n)}$, where $f$ is some function, generally $f:\N\to\R$, and $n$ is the size of the input.
     The order of an \gls{algorithm} ignores anything excpet the greatest term of $f$, and discards constnat coefficients},
     plural={orders}
+}
+\newglossaryentry{isomorphism}{
+    name={isomorphism},
+    description={Two mathematical objects are isomorphic (and thus isomorphisms of each other) iff they share the same structure.
+    In the context of a \gls{graph}, two \glspl{graph} are isomorphic iff there exists a bijective \gls{function} that maps the set of \glspl{vertex} in one \gls{graph} to the set of \gls{vertex} in the other \gls{graph} while preserving the \glspl{edge} between them},
+    plural={isomorphisms}
 }
 
 

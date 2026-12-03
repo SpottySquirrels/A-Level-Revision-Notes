@@ -422,7 +422,7 @@ END FUNC
                 \draw[edge] (C) -- (A);
                 \draw[edge] (D) -- (A);
             \end{tikzpicture}
-        \caption{Another isomorphism of \ref{fig:simple_graph}}
+        \caption{Another isomorphism of figure \ref{fig:simple_graph}}
     \end{figure}
 
     \Glspl{vertex} have a property called `\gls{vertex_degree}', which means how many \glspl{edge} connect to that \gls{vertex}.
@@ -528,8 +528,27 @@ END FUNC
         
         \subsubsection{Complete Graphs}
             A \gls{complete_graph} is a \gls{graph} with an \gls{edge} between every pair of \glspl{vertex}.
-            This means that, for any set of \glspl{vertex}, the \gls{complete_graph} using that set of \glspl{vertex} will create a \gls{graph} isomorphic to all other \glspl{complete_graph} with that many \glspl{vertex}.
-            The \gls{complete_graph}\footnote{A representative member of the equality class $\left[K_n\right]_\cong$} with $n$ \glspl{vertex} is written as $K_n$.
+            This means that, for any set of \glspl{vertex}, the \gls{complete_graph} using that set of \glspl{vertex} will create a \gls{graph} \glslink{isomorphism}{isomorphic} to all other \glspl{complete_graph} with that many \glspl{vertex}.
+            The \gls{complete_graph}\footnote{$K_n$ denotes a representative member of the equivalence class containing all complete graphs with $n$ \glspl{vertex}, $\left[K_n\right]_\cong$. The set of complete graphs with $n$ \glspl{vertex} forms an equivalence class under $\cong$, since they are all isomorphic.} with $n$ \glspl{vertex} is written as $K_n$.
+            \begin{figure}
+                \centering
+                    \begin{tikzpicture}[x=15mm, y=15mm, shorten >=1pt]
+                        \node[vertex] (A) at (0,0){A};
+                    \end{tikzpicture}
+                \caption{$K_1$}
+            \end{figure}
+
+            \begin{figure}
+                \centering
+                    \begin{tikzpicture}[x=15mm, y=15mm, shorten >=1pt]
+                        \node[vertex] (A) at (1,0){A};
+                        \node[vertex] (B) at (-1,0){B};
+
+                        \draw[edge] (A) -- (B);
+                    \end{tikzpicture}
+                \caption{$K_2$}
+            \end{figure}
+
             \begin{figure}
                 \centering
                     \begin{tikzpicture}[x=15mm, y=15mm, shorten >=1pt]
@@ -823,14 +842,14 @@ END FUNC
                         D & 1 & 0 & 0 & 0
                     \end{tabular}
                 \end{center}
-                The adjacency matrix shows the number of \glspl{edge} between each apri of \glspl{vertex}.
+                The adjacency matrix shows the number of \glspl{edge} between each pair of \glspl{vertex}.
                 Because the \gls{graph} is not \glslink{directed_graph}{directed}, each \gls{edge} X-Y also exists as Y-X, so the matrix is symmetric along its diagonal.
                 The \gls{loop} A-A is shown as 2 \glspl{edge}, because it is considered in both directions; the clockwise \gls{loop} and anticlockwise \gls{loop} count separately.
                 
                 The A row/column has no 0s in it, meaning that there exists an \gls{edge} between A and every other \gls{vertex}.
                 This also applies if there is only a 0 on the diagonal in that row/column.
 
-                The \gls{complete_graph} $K_n$ has an adjacency matrix of only 1s, except for the diagonal, which is all 0s, meaning that every \gls{vertex} is connected to every other, with no \glspl{loop}, which is the definition of a \gls{complete_graph}:
+                The \gls{complete_graph} $K_n$ has an adjacency matrix of only 1s, except for the main diagonal, which is all 0s, meaning that every \gls{vertex} is connected to every other, with no \glspl{loop}, which is the definition of a \gls{complete_graph}:
                 \begin{center}
                     \begin{tabular}{c|c c c c}
                         $K_n$  & $v_1$ & $v_2$ & $\cdots$ & $v_n$ \\

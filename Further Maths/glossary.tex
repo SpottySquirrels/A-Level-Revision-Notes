@@ -202,7 +202,7 @@
     symbol={$m$}
 }
 \newglossaryentry{velocity}{
-    name={momentum},
+    name={velocity},
     description={Velocity is a vector quantity measuring the rate of change of position of an object.
     See equations \ref{}}, % TODO: Put eqn refs here for definitions of velocity
     plural={velocities},
@@ -453,6 +453,41 @@
     description={Two mathematical objects are isomorphic (and thus isomorphisms of each other) iff they share the same structure.
     In the context of a \gls{graph}, two \glspl{graph} are isomorphic iff there exists a bijective \gls{function} that maps the set of \glspl{vertex} in one \gls{graph} to the set of \gls{vertex} in the other \gls{graph} while preserving the \glspl{edge} between them},
     plural={isomorphisms}
+}
+\newglossaryentry{circuit}{
+    name={circuit},
+    description={A \gls{walk} that does not repeat any \glspl{edge} and returns to the same \gls{vertex} that it started at},
+    plural={circuits}
+}
+\newglossaryentry{eulerian_graph}{
+    name={Eulerian graph},
+    description={A \gls{graph} that has no \glspl{vertex} with an odd \gls{vertex_degree}.
+    A \gls{eulerian_circuit} can be made starting/ending at any \gls{vertex} on a Eulerian graph},
+    plural={Eulerian graphs}
+}
+\newglossaryentry{non_eulerian_graph}{
+    name={non-Eulerian graph},
+    description={A \gls{graph} that is not a \gls{eulerian_graph} nor a \gls{semi_eulerian_graph}},
+    plural={non-Eulerian graphs}
+}
+\newglossaryentry{semi_eulerian_graph}{
+    name={semi-Eulerian graph},
+    description={A \gls{graph} that has exactly two \glspl{vertex} with an odd \gls{vertex_degree}.
+    This is equivalent to saying a \gls{graph} that contains a \gls{eulerian_circuit}},
+    plural={semi-Eulerian graphs}
+}
+\newglossaryentry{eulerian_circuit}{
+    name={Eulerian circuit},
+    description={A \gls{circuit} that uses every \gls{edge}},
+    plural={Eulerian circuits}
+}
+\newglossaryentry{primms_algorithm}{
+    name={Primm's algorithm},
+    description={} % TODO
+}
+\newglossaryentry{dijkstras_algorithm}{
+    name={Dijkstra's algorithm},
+    description={} % TODO
 }
 
 

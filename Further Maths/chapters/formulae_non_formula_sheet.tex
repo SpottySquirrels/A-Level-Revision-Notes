@@ -151,43 +151,60 @@
     \subsection{3D Matrices}
         The matrices for rotations (in three dimensions) though an angle $\theta$ about one of the axes are:
         \begin{equation}
-            \begin{bmatrix}
+            R_x(\theta)=\begin{pmatrix}
                 1 & 0 & 0 \\
                 0 & \cos\theta & -\sin\theta \\
                 0 & \sin\theta & \cos\theta
-            \end{bmatrix}
-            \quad\text{for the}\ x\text{-axis}
+            \end{pmatrix}
         \end{equation}
         \begin{equation}
-            \begin{bmatrix}
+            R_y(\theta)=\begin{pmatrix}
                 \cos\theta & 0 & \sin\theta \\
                 0 & 1 & 0 \\
                 -\sin\theta & 0 & \cos\theta
-            \end{bmatrix}
-            \quad\text{for the}\ y\text{-axis}
+            \end{pmatrix}
         \end{equation}
         \begin{equation}
-            \begin{bmatrix}
+            R_z(\theta)=\begin{pmatrix}
                 \cos\theta & -\sin\theta & 0 \\
                 \sin\theta & \cos\theta & 0 \\
                 0 & 0 & 1
-            \end{bmatrix}
-            \quad\text{for the}\ z\text{-axis}
+            \end{pmatrix}
         \end{equation}
     
     \section{Mechanics}
         \subsection{Momentum and Impulse}
-        \begin{equation} \label{eq:momentum_m_v}
-            \textbf{p}=m\textbf{v}
-        \end{equation}
-        \begin{equation} \label{eq:momentum_f_t}
-            \textbf{p}=\textbf{F}t
-        \end{equation}
-        \begin{equation} \label{eq:impulse_m_delta_v}
-            \textbf{I}=m\Delta\textbf{v}=m(\textbf{v}-\textbf{u})
-        \end{equation}
-        \begin{equation} \label{eq:imulse_delta_p}
-            \textbf{I}=\Delta\textbf{p}=m\textbf{v}-m\textbf{u}
-        \end{equation}
+            \begin{equation} \label{eq:momentum_m_v}
+                \textbf{p}=m\textbf{v}
+            \end{equation}
+            \begin{equation} \label{eq:momentum_f_t}
+                \textbf{p}=\textbf{F}t
+            \end{equation}
+            \begin{equation} \label{eq:impulse_m_delta_v}
+                \textbf{I}=m\Delta\textbf{v}=m(\textbf{v}-\textbf{u})
+            \end{equation}
+            \begin{equation} \label{eq:imulse_delta_p}
+                \textbf{I}=\Delta\textbf{p}=m\textbf{v}-m\textbf{u}
+            \end{equation}
+
+        \subsection{Work, Energy and Power}
+            \begin{equation}
+                K=\half m\left|\textbf{v}\right|^2
+            \end{equation}
+            \begin{equation}
+                U_g=mgh
+            \end{equation}
+            \begin{equation}
+                E=K+U
+            \end{equation}
+            \begin{equation}
+                P=\frac{E}{t}=\left|\textbf{F}\right|\left|\textbf{v}\right|
+            \end{equation}
+            \begin{equation}
+                a=\frac{P}{m\left|\textbf{v}\right|}
+            \end{equation}
+            \begin{equation}
+                W=\left|F\right|\left|\textbf{s}\right|
+            \end{equation}
 
     \section{Probability and Statistics}

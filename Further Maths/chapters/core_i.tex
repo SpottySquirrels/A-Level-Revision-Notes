@@ -874,6 +874,8 @@
                 \end{equation}
             \end{theorem}
             \begin{proof}
+                We will prove this using a counterexample.
+                It happens that matrix multiplication is non-commutative for most pairs of matrices, so a counter example is easy to find.
                 We will define two matrices:
                 \begin{align}
                     A=\begin{pmatrix}
@@ -908,7 +910,254 @@
                 For certain matrices, matrix multiplication will be commutative, but this is generally an exception.
             \end{proof}
 
-    \newpage
+            \begin{theorem}
+                Matrix multiplication is associative, i.e.:
+                \begin{equation}
+                    (\forall\,A,B,C\in\R^{n\times n})\,A\cdot(B\cdot C)=(A\cdot B)\cdot C
+                \end{equation}
+            \end{theorem}
+            \begin{proof}
+                We will only prove the $n=2$ case here.
+
+                We will define three matrices $A$, $B$ and $C$:
+                \begin{align}
+                    A&=\begin{pmatrix}
+                        A_{11} & A_{12} \\
+                        A_{21} & A_{22}
+                    \end{pmatrix} \\
+                    B&=\begin{pmatrix}
+                        B_{11} & B_{12} \\
+                        B_{21} & B_{22}
+                    \end{pmatrix} \\
+                    C&=\begin{pmatrix}
+                        C_{11} & C_{12} \\
+                        C_{21} & C_{22}
+                    \end{pmatrix}
+                \end{align}
+                We will now find the right-hand side of the equation, $A\cdot(B\cdot C)$:
+                \begin{align*}
+                    B\cdot C&=\begin{pmatrix}
+                        B_{11} & B_{12} \\
+                        B_{21} & B_{22}
+                    \end{pmatrix}\cdot\begin{pmatrix}
+                        C_{11} & C_{12} \\
+                        C_{21} & C_{22}
+                    \end{pmatrix} \\
+                    &=\begin{pmatrix}
+                        B_{11}C_{11}+B_{12}C_{21} & B_{11}C_{12}+B_{21}C_{22} \\
+                        B_{21}C_{11}+B_{22}C_{21} & B_{21}C_{12}+B_{22}C_{22}
+                    \end{pmatrix} \\
+                    A\cdot(B\cdot C)&=\begin{pmatrix}
+                        A_{11} & A_{12} \\
+                        A_{21} & A_{22}
+                    \end{pmatrix}\cdot\begin{pmatrix}
+                        B_{11}C_{11}+B_{12}C_{21} & B_{11}C_{12}+B_{21}C_{22} \\
+                        B_{21}C_{11}+B_{22}C_{21} & B_{21}C_{12}+B_{22}C_{22}
+                    \end{pmatrix} \\
+                    &=\begin{pmatrix}
+                        A_{11} & A_{12} \\
+                        A_{21} & A_{22}
+                    \end{pmatrix}\cdot\left(\begin{pmatrix}
+                        B_{11}C_{11} & B_{11}C_{12} \\
+                        B_{21}C_{11} & B_{21}C_{12}
+                    \end{pmatrix}+\begin{pmatrix}
+                        B_{12}C_{21} & B_{21}C_{22} \\
+                        B_{22}C_{21} & B_{22}C_{22}
+                    \end{pmatrix}\right) \\
+                    &=\begin{pmatrix}
+                        A_{11}B_{11}C_{11}+A_{12}B_{21}C_{11} & A_{11}B_{11}C_{12}+A_{12}B_{21}C_{12}\\
+                        A_{21}B_{11}C_{11}+A_{22}B_{21}C_{11} & A_{21}B_{11}C_{12}+A_{22}B_{21}C_{12}
+                    \end{pmatrix} \\
+                    &+\begin{pmatrix}
+                        A_{11}B_{12}C_{21}+A_{12}B_{22}C_{21} & A_{11}B_{12}C_{22}+A_{12}B_{22}C_{22}\\
+                        A_{21}B_{12}C_{21}+A_{22}B_{22}C_{21} & A_{21}B_{12}C_{22}+A_{22}B_{22}C_{22}
+                    \end{pmatrix}
+                \end{align*}
+
+                We will then find the right-hand side of the equation, $(A\cdot B)\cdot C$:
+                \begin{align*}
+                    A\cdot B&=\begin{pmatrix}
+                        A_{11} & A_{12} \\
+                        A_{21} & A_{22}
+                    \end{pmatrix}\cdot\begin{pmatrix}
+                        B_{11} & B_{12} \\
+                        B_{21} & B_{22}
+                    \end{pmatrix} \\
+                    &=\begin{pmatrix}
+                        A_{11}B_{11}+A_{12}B_{21} & A_{11}B_{12}+A_{21}B_{22} \\
+                        A_{21}B_{11}+A_{22}B_{21} & A_{21}B_{12}+A_{22}B_{22}
+                    \end{pmatrix} \\
+                    (A\cdot B)\cdot C&=\begin{pmatrix}
+                        A_{12}B_{11}+A_{12}B_{21} & A_{11}B_{12}+A_{21}B_{22} \\
+                        A_{22}B_{11}+A_{22}B_{21} & A_{21}B_{12}+A_{22}B_{22}
+                    \end{pmatrix}\cdot\begin{pmatrix}
+                        C_{11} & C_{12} \\
+                        C_{21} & C_{22}
+                    \end{pmatrix} \\
+                    &=\left(\begin{pmatrix}
+                        A_{11}B_{11} & A_{11}B_{12} \\
+                        A_{21}B_{11} & A_{21}B_{12}
+                    \end{pmatrix}+\begin{pmatrix}
+                        A_{12}B_{21} & A_{21}B_{22} \\
+                        A_{22}B_{21} & A_{22}B_{22}
+                    \end{pmatrix}\right)\cdot\begin{pmatrix}
+                        C_{11} & C_{12} \\
+                        C_{21} & C_{22}
+                    \end{pmatrix} \\
+                    &=\begin{pmatrix}
+                        A_{11}B_{11}C_{11}+A_{11}B_{12}C_{21} & A_{11}B_{11}C_{21}+A_{11}B_{12}C_{22} \\
+                        A_{21}B_{11}C_{11}+A_{21}B_{12}C_{21} & A_{21}B_{11}C_{12}+A_{21}B_{12}C_{22}
+                    \end{pmatrix} \\
+                    &+\begin{pmatrix}
+                        A_{12}B_{21}C_{11}+A_{12}B_{22}C_{21} & A_{12}B_{21}C_{21}+A_{12}B_{22}C_{22} \\
+                        A_{22}B_{21}C_{11}+A_{22}B_{22}C_{21} & A_{22}B_{21}C_{12}+A_{22}B_{22}C_{22}
+                    \end{pmatrix}
+                \end{align*}
+                Since each side of the equation is the same, this proves that matrix multiplication is associative.
+            \end{proof}
+
+        \subsection{Matrix Determinants}
+            The derminant of a matrix represents the area/volume/hypervolume of the unit \\ square/cube/hypercube after being transformed by the matrix.
+            The determinant of a matrix is written as:
+            \begin{equation}
+                \left|\begin{matrix}
+                    M_{11} & M_{12} & \cdots & M_{1n} \\
+                    M_{21} & M_{22} & \cdots & M_{2n} \\
+                    \vdots & \vdots & \ddots & \vdots \\
+                    M_{n1} & M_{n2} & \cdots & M_{nn}
+                \end{matrix}\right|
+            \end{equation}
+            Using vertical bars instead of brackets.
+            The determinant of $M$ can also be written $\det M$.
+
+            \subsubsection{\texorpdfstring{$2\times2$ Matrix Determinants}{2\unichar{00d7}2 Matrix Determinants}}
+                The determinant of a $2\times2$ matrix is:
+                \begin{equation}
+                    \left|\begin{matrix}
+                        a & b \\
+                        c & d
+                    \end{matrix}\right|=ad-bc
+                \end{equation}
+
+            \subsubsection{\texorpdfstring{$3\times3$ Matrix Determinants}{3\unichar{00d7}3 Matrix Determinants}}
+                The determinant of a $3\times3$ matrix is calculated by finding the minor of each element in a row/column multiplied by that element like this:
+                \begin{equation}
+                    \left|\begin{matrix}
+                        a & b & c \\
+                        d & e & f \\
+                        g & h & i
+                    \end{matrix}\right|=a\left|\begin{matrix}
+                        e & f \\
+                        h & i
+                    \end{matrix}\right|-b\left|\begin{matrix}
+                        d & f \\
+                        g & i
+                    \end{matrix}\right|+c\left|\begin{matrix}
+                        d & e \\
+                        g & h
+                    \end{matrix}\right|
+                \end{equation}
+                The second term has a negative coefficient, because the elements used for the coefficients have signs based on this matrix:
+                \begin{equation}
+                    \begin{pmatrix}
+                        + & - & + \\
+                        - & + & - \\
+                        + & - & +
+                    \end{pmatrix}
+                \end{equation}
+                This means that, since $b$ is the top middle element, it has a negative sign because the top middle element of the sign matrix.
+
+        \subsection{Inverse Matrices}
+            An inverse of a matrix $M$ (written $M^{-1}$) is the matrix such that:
+            \begin{equation}
+                M\cdot M^{-1}=M^{-1}\cdot M=I
+            \end{equation}
+            For the matrix to be invertable (to have an inverse), it must be a square matrix, else you would not be able to multiply the inverse on both sides of the original matrix.
+            It must also have a non-zero determinant.
+
+            \subsubsection{\texorpdfstring{$2\times2$ Inverse Matrices}{2\unichar{"00D7}2 Inverse Matrices}}
+                The inverse of a $2\times2$ matrix:
+                \begin{equation}
+                    M=\begin{pmatrix}
+                        a & b \\
+                        c & d
+                    \end{pmatrix}
+                \end{equation}
+                Is:
+                \begin{equation}
+                    M^{-1}=\frac{1}{\det{M}}\begin{pmatrix}
+                        d & -b \\
+                        -c & a
+                    \end{pmatrix}=\frac{1}{ad-bc}\begin{pmatrix}
+                        d & -b \\
+                        -c & a
+                    \end{pmatrix}
+                \end{equation}
+
+            \subsubsection{\texorpdfstring{$n\times n$ Inverse Matrices}{n\unichar{"00D7}n Inverse Matrices}}
+                To find the inverse of an $n\times n$ matrix, first find the determinant, $\det M$.
+                Then, find the matrix of the minors of the matrix.
+                The minors of an element of a matrix is the determinant of the $(n-1)\times(n-1)$ matrix made by removing the row and column that the element is in.
+                For example, the minor of the top right element in this matrix:
+                \begin{equation}
+                    M=\begin{pmatrix}
+                        a & b & c\\
+                        d & e & f \\
+                        g & h & i
+                    \end{pmatrix}
+                \end{equation}
+                Is found by removing the top row and right column and then taking the determinant:
+                \begin{equation}
+                    \left|\begin{matrix}
+                        d & e \\
+                        g & h
+                    \end{matrix}\right|=dh-eg
+                \end{equation}
+                You can then find a matrix of minors, which replaces each element with the minor of that element.
+                Then, take the matrix of minors, which we will call $M'$ and find its cofactor, $\cof M'$.
+                The cofactor of a matrix is given by:
+                \begin{equation}
+                    (\cof M)_{ij}=(-1)^{i+j}M_{ij}
+                \end{equation}
+                This is the same as applying a checkerboard of signs:
+                \begin{equation}
+                    \begin{pmatrix}
+                        + & - & + & \cdots \\
+                        - & + & - & \cdots \\
+                        + & - & + & \cdots \\
+                        \vdots & \vdots & \vdots & \ddots
+                    \end{pmatrix}
+                \end{equation}
+
+                Applying to $M$, for example, would give:
+                \begin{equation}
+                    \begin{pmatrix}
+                        a & -b & c \\
+                        -d & e & -f \\
+                        g & -h & i
+                    \end{pmatrix}
+                \end{equation}
+                After finding the cofactor of the matrix of minors, the inverse matrix is given by the formula:
+                \begin{equation}
+                    M^{-1}=\frac{1}{\det M}\left(\cof M'\right)^\text{T}
+                \end{equation}
+                Where $\left(\cof M'\right)^\text{T}$ means the transpose of the cofactor of the matrix of minors.
+                The transpose of a matrix swaps the matrix's rows and columns:
+                \begin{equation}
+                    \left(M^\text{T}\right)_{ij}=M_{ji}
+                \end{equation}
+                Applying a transpose to $M$ gives:
+                \begin{equation}
+                    \begin{pmatrix}
+                        a & d & g \\
+                        b & e & h \\
+                        c & f & i
+                    \end{pmatrix}
+                \end{equation}
+                This is the same as mirroring each element over the leading diagonal.
+                This leaves the leading diagonal in place.
+
+            \newpage
 
 \section{Linear Transformations} \label{linear_transformations}
 

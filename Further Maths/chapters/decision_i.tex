@@ -860,6 +860,8 @@ END FUNC
                         $v_n$ & 1 & 1 & $\cdots$ & 0
                     \end{tabular}
                 \end{center}
+
+            \subsubsection{Distance Matrices}
                 
         \subsection{Trees}
             A \gls{tree} is a \gls{connected_graph} with no \glspl{cycle}.
@@ -1153,10 +1155,104 @@ END FUNC
             
     \subsection{Primm's Algorithm}
         
+    \subsection{Kruskal's Algorithm}
+
+    \subsection{Primm's Algorithm on Weight Matrices}
+        
+    \subsection{Dijkstra's Algorithm}
 
     \newpage
 
 \section{Route Inspection} \label{route_inspection}
+    \subsection{Eulerian and Semi-Eulerian Graphs}
+        A Eulerian graph is a \gls{graph} with no odd \glspl{vertex} (\glspl{vertex} with odd \gls{vertex_degree}).
+        A semi-Eulerian graph is a \gls{graph} with exactly two odd \glspl{vertex}.
+        For example, this is a Eulerian graph:
+        \begin{figure}
+            \centering
+                \begin{tikzpicture}[x=15mm, y=15mm, shorten >=1pt]
+                    \node[vertex] (A) at (-2.5,-0){A};
+                    \node[vertex] (B) at (0,0){B};
+                    \node[vertex] (C) at (0,1){C};
+                    \node[vertex] (D) at (-2,1){D};
+                    \node[vertex] (E) at (1.5,2){E};
+
+                    \draw[edge] (A) -- (B);
+                    \draw[edge] (A) -- (D);
+                    \draw[edge] (B) -- (C);
+                    \draw[edge] (B) -- (D);
+                    \draw[edge] (B) -- (E);
+                    \draw[edge] (C) -- (D);
+                    \draw[edge] (D) -- (E);
+                \end{tikzpicture}
+        \end{figure}
+        And this is a semi-Eulerian graph (\glspl{vertex} B and D have an odd \gls{vertex_degree}):
+        \begin{figure}
+            \centering
+                \begin{tikzpicture}[x=15mm, y=15mm, shorten >=1pt]
+                    \node[vertex] (A) at (-2.5,-0){A};
+                    \node[vertex] (B) at (0,0){B};
+                    \node[vertex] (C) at (0,1){C};
+                    \node[vertex] (D) at (-2,1){D};
+                    \node[vertex] (E) at (1.5,2){E};
+
+                    \draw[edge] (A) -- (B);
+                    \draw[edge] (A) -- (D);
+                    \draw[edge] (B) -- (C);
+                    \draw[edge] (B) -- (E);
+                    \draw[edge] (C) -- (D);
+                    \draw[edge] (D) -- (E);
+                \end{tikzpicture}
+        \end{figure}
+        It is impossible for only one \gls{vertex} to be odd because of Euler's Handshaking Lemma.
+
+        A Eulerian graph contains a Eulerian circuit.
+        A circuit is a \gls{trail} (uses each \gls{edge} no more than once) that ends at the same \gls{vertex} it started at.
+        A Eulerian circuit is a circuit that uses every \gls{edge}.
+
+        \subsubsection{The Bridges of Königsberg}
+            The idea of {Eulerian} and semi-Eulerian graphs originally came from Euler, trying to solve the Bridges of Königsberg problem.
+            This is considered the first problem in graph theory, and the statement of the problem is:
+            \begin{quote}
+                Given the graph in \ref{fig:bridges_of_königsberg}, is it possible to pass over each bridge exactly once and return back to the start without repeating any bridge?
+            \end{quote}
+
+            \begin{figure}
+                \centering
+                    \begin{tikzpicture}[x=15mm, y=15mm, shorten >=1pt]
+                        \node[vertex] (A) at (-1,0){A};
+                        \node[vertex] (B) at (0,1){B};
+                        \node[vertex] (C) at (1,0){C};
+                        \node[vertex] (D) at (0,-1){D};
+
+                        \draw[edge] (A) to[bend left] (B);
+                        \draw[edge] (A) to[bend right] (B);
+                        \draw[edge] (A) -- (C);
+                        \draw[edge] (A) to[bend left] (D);
+                        \draw[edge] (A) to[bend right] (D);
+                        \draw[edge] (B) -- (C);
+                        \draw[edge] (C) -- (D);
+                    \end{tikzpicture}
+                \caption{The Seven Bridges of Königsberg}
+                \label{fig:bridges_of_königsberg}
+            \end{figure}
+
+            Euler showed that it is not possible because there are more than two \glspl{vertex} with an odd \gls{vertex_degree}, thus it is not \glslink{eulerian_graph}{Eulerian}, so doesn't have a Eulerian circuit, which would be required to pass over each bridge exactly once and return to the starting point.
+
+        \subsection{The Route Inspection Algorithm}
+            The route inspection algorithm finds the length of the shortest route around a \gls{graph} that passes over each \gls{edge} \textit{at least} once.
+            For \glspl{semi_eulerian_graph} and \glspl{non_eulerian_graph}, it will pass over at least one \glspl{edge} at least once; for \glspl{eulerian_graph} it will be an \gls{eulerian_circuit} thus not pass over any \gls{edge} twice.
+
+            For a \gls{eulerian_graph}, the length of the shortest path is the sum of all weights in the \gls{graph}.
+
+            For a \gls{semi_eulerian_graph}, the route must begin at one of the odd \glspl{vertex} and end at the other, meaning that the total length will be the sum of all weights plus the shortest distance between the two odd \glspl{vertex}.
+            This can be found using \gls{dijkstras_algorithm}.
+
+            For a \gls{non_eulerian_graph}, find each combination of unordered pairs of odd \glspl{vertex}.
+            Find the shortest path between the two \glspl{vertex} in each pair.
+            Then, combine each of the pairs into each combination of pairs of \glspl{vertex} such that each set of pairs contains each \gls{vertex}.
+            Find the sum of the shortest lengths of the pairs in each group, and then pick the group with the shortest sum of lengths.
+            The length of the shortest path will then be the sum of all weights in the \gls{graph} plus the smallest sum of pairs in a group.
 
     \newpage
 
